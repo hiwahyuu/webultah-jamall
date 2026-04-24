@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD JAMAL! | Level 2026.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            background-color: #020617; 
+            color: white; 
+            min-height: 100vh;
+            font-family: 'Fira Code', monospace;
+            cursor: crosshair;
+            overflow-x: hidden; /* Mencegah horizontal scroll di HP */
+        }
+        .neon-text { text-shadow: 0 0 10px #3b82f6, 0 0 20px #3b82f6; }
+        .matrix-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <canvas id="matrix" class="matrix-bg"></canvas>
+
+    <div id="content" class="z-10 text-center w-full max-w-4xl mx-auto">
+        </div>
+
+    <script>
+        const content = document.getElementById('content');
+        
+        // --- MATRIX BACKGROUND LOGIC (Responsive Resize) ---
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        const fontSize = 16;
+        let columns = canvas.width / fontSize;
+        let drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(2, 6, 23, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#3b82f6";
+            ctx.font = fontSize + "px monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 50);
+
+        // --- NAVIGATION LOGIC ---
+        function showStep1() {
+            content.innerHTML = `
+                <div class="animate__animated animate__zoomIn px-4">
+                    <div class="mb-2 text-blue-500 font-bold tracking-[3px] sm:tracking-[5px] text-sm sm:text-base">SELAMAT ULANG TAHUN</div>
+                    <h1 class="text-6xl md:text-8xl font-black mb-6 neon-text italic">MBUT</h1>
+                    <div class="glass p-4 rounded-xl border border-blue-500/30 inline-block mb-8">
+                        <p class="text-blue-300 text-xs sm:text-sm font-mono uppercase tracking-widest">System Access: LEVEL 21.0</p>
+                    </div>
+                    <br>
+                    <button onclick="showStep2()" class="w-full sm:w-auto group relative px-12 py-4 bg-transparent border-2 border-blue-600 font-bold overflow-hidden transition-all hover:text-white">
+                        <div class="absolute inset-0 w-0 bg-blue-600 transition-all duration-300 group-hover:w-full -z-10"></div>
+                        PENCET BLUG
+                    </button>
+                </div>
+            `;
+        }
+
+        function showStep2() {
+            const end = Date.now() + 4000;
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#3b82f6', '#ffffff'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#60a5fa', '#ffffff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+            content.innerHTML = `
+                <div class="animate__animated animate__fadeInDown px-4">
+                    <h1 class="text-5xl md:text-8xl font-black mb-2 tracking-tighter uppercase">LEVEL <span class="text-blue-500">UP!</span></h1>
+                    <p class="text-lg md:text-2xl font-mono text-gray-400 animate-pulse">HBD But, selamat menempuh umur 21</p>
+                    <div class="mt-8 flex flex-wrap justify-center gap-3">
+                        <span class="px-4 py-2 bg-blue-900/30 rounded border border-blue-500/50 text-[10px] sm:text-xs">Sehat Selalu</span>
+                        <span class="px-4 py-2 bg-blue-900/30 rounded border border-blue-500/50 text-[10px] sm:text-xs">Lancar Rejeki</span>
+                        <span class="px-4 py-2 bg-blue-900/30 rounded border border-blue-500/50 text-[10px] sm:text-xs">Be Better!</span>
+                    </div>
+                    <button onclick="showStep3()" class="mt-12 text-blue-400 hover:text-white underline decoration-blue-500 transition-colors block mx-auto">MBUH PENCETEN</button>
+                </div>
+            `;
+        }
+
+        function showStep3() {
+            content.innerHTML = `
+                <div class="animate__animated animate__fadeInRight px-4">
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-10">PENCET KUE NE BLUG</h2>
+                    <div class="relative inline-block cursor-pointer group" onclick="finalStep()">
+                        <div class="text-8xl sm:text-9xl transition-transform group-hover:scale-110 active:scale-95">🎂</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function finalStep() {
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 }, colors: ['#3b82f6', '#ffffff'] });
+
+            content.innerHTML = `
+                <div class="animate__animated animate__fadeInUp w-full target-section">
+                    <div class="text-center mb-8 px-4">
+                        <h3 class="text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400 uppercase italic leading-tight">
+                            HBD YA ARYAKUN JAMBRET
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start px-4">
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="glass p-2 rounded-2xl border border-blue-500/20 shadow-lg">
+                                <img src="URL_FOTO_UTAMA_JAMAL.jpg" alt="Jamal" class="w-full h-auto rounded-xl object-cover min-h-[200px] bg-slate-800">
+                            </div>
+                            
+                            <div class="glass p-6 sm:p-8 rounded-2xl border border-white/10 text-left relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
+                                <div class="text-gray-200 leading-relaxed space-y-4 font-sans text-sm sm:text-base">
+                                    <p>Yo <b>Jamal</b>! 🔥</p>
+                                    <p>Man to Man, sehat selalu, lancar rejekinya, semoga be better dari sebelumnya dan menjadi pribadi yang lebih baik lagi.</p>
+                                    <p>Semoga cita-cita dan wishlist tercapai secepatnya ya, jaga kesehatan, pola makan, dan pola tidur. Jangan begadang mulu lu, makin krempeng ntar!</p>
+                                    <p>Sorry man belom bisa ngasih kado yang terbaik, semoga lu suka sama kado receh dari gue ini.</p>
+                                    <h4 class="font-bold text-blue-400 mt-6 font-mono text-xs sm:text-sm italic">From: Bayok Ganteng Maksimal</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 lg:grid-cols-1 gap-4">
+                            <div class="bg-white p-2 pb-6 shadow-xl rounded rotate-[-3deg] hover:rotate-0 transition-transform">
+                                <img src="2.jpg" class="w-full h-32 sm:h-40 object-cover rounded-sm bg-gray-200">
+                                <p class="text-black text-[10px] mt-2 text-center italic">Memory #1</p>
+                            </div>
+                            <div class="bg-white p-2 pb-6 shadow-xl rounded rotate-[3deg] hover:rotate-0 transition-transform">
+                                <img src="jamal1.jpg" class="w-full h-32 sm:h-40 object-cover rounded-sm bg-gray-200">
+                                <p class="text-black text-[10px] mt-2 text-center italic">#HBD MBUT</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="location.reload()" class="my-12 text-gray-500 text-[10px] hover:text-blue-400 transition-colors font-mono">
+                        [ RESTART_SYSTEM ]
+                    </button>
+                </div>
+            `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        showStep1();
+    </script>
+</body>
+</html>
